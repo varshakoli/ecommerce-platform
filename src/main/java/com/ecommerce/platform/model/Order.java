@@ -1,16 +1,27 @@
 
 package com.ecommerce.platform.model;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "customer_orders")
 public class Order {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String customerName;
+
     private String productName;
+
     private Integer quantity;
+
     private Double totalAmount;
+
     private String status;
+
     private LocalDateTime createdAt;
 
     public Order() {
